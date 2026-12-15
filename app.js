@@ -1,7 +1,7 @@
 /* 여행 보따리 · TRIP BOTTARI */
 (function () {
   'use strict';
-  var VERSION = '1.1.0';
+  var VERSION = '1.1.1';
   var CFG = window.TB_CONFIG || {};
   var $ = function (id) { return document.getElementById(id); };
 
@@ -39,7 +39,7 @@
       pcTitle: '휴대폰용 앱이에요', pcBody: '휴대폰에서 이 주소를 열어 홈 화면에 추가해 주세요.', doneTitle: '이미 홈 화면 앱으로 쓰고 있어요', ok: '알겠어요',
       offlineNow: '오프라인이에요 · 마지막 환율로 계산해요',
       sameCur: '내 통화 그대로 · 환산 없이 바로 담아요',
-      langKo: '한국어', langEn: '영어', langJa: '일본어'
+      langKo: '한국어', langEn: '영어', langJa: '일본어', privacyLink: '개인정보처리방침'
     },
     en: {
       app: 'Trip Bottari', reset: 'Clear', local: 'Local amount', home: 'Home currency', pack: 'Pack it',
@@ -73,7 +73,7 @@
       pcTitle: 'Made for phones', pcBody: 'Open this address on your phone and add it to the home screen.', doneTitle: 'You’re already using the app', ok: 'Got it',
       offlineNow: 'You’re offline · using the last saved rate',
       sameCur: 'Your home currency · packed as is',
-      langKo: 'Korean', langEn: 'English', langJa: 'Japanese'
+      langKo: 'Korean', langEn: 'English', langJa: 'Japanese', privacyLink: 'Privacy Policy'
     },
     ja: {
       app: '旅のボッタリ', reset: 'クリア', local: '現地の金額', home: '自国通貨', pack: 'ボッタリに入れる',
@@ -107,7 +107,7 @@
       pcTitle: 'スマホ用のアプリです', pcBody: 'スマホでこのURLを開き、ホーム画面に追加してください。', doneTitle: 'すでにホーム画面のアプリで使っています', ok: 'わかりました',
       offlineNow: 'オフラインです · 最後のレートで計算します',
       sameCur: '自国通貨のまま · 換算せずに記録します',
-      langKo: '韓国語', langEn: '英語', langJa: '日本語'
+      langKo: '韓国語', langEn: '英語', langJa: '日本語', privacyLink: 'プライバシーポリシー'
     }
   };
 
@@ -693,6 +693,7 @@
     else { var d = Math.floor((startOfDay(Date.now()) - startOfDay(lb)) / 86400000); $('lastBk').textContent = d <= 0 ? T.today : T.daysAgo(d); }
     $('fbMail').href = 'mailto:' + (CFG.feedbackEmail || '') + '?subject=' + encodeURIComponent('[' + T.app + '] ' + T.fbTitle);
     $('ver').textContent = VERSION;
+    $('privLink').href = '/privacy.html?lang=' + lang;
   }
   function startOfDay(t) { var d = new Date(t); d.setHours(0, 0, 0, 0); return d.getTime(); }
   $('homeBtn').addEventListener('click', function () { openCur('home'); });
