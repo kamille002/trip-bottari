@@ -42,8 +42,9 @@ a{color:var(--deep)}
 .view.on{display:flex}
 .scroll{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch}
 header.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(14px + var(--safe-t)) 18px 8px}
-.brand{display:flex;align-items:center;gap:10px}
-.brand b{font-family:var(--display);font-weight:400;font-size:20px;letter-spacing:.5px;display:block;line-height:1.1}
+.brand{display:flex;align-items:center;gap:8px;min-width:0}
+.brand>div{min-width:0}
+.brand b{font-family:var(--display);font-weight:400;font-size:clamp(17px,5vw,20px);letter-spacing:.5px;display:block;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .brand small{font-size:10px;letter-spacing:2px;color:var(--muted);font-weight:500}
 .h1{font-family:var(--display);font-weight:400;font-size:24px;line-height:1.15}
 .sub{font-size:12px;color:var(--muted);font-weight:500}
@@ -135,10 +136,22 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:10p
 .fb p{margin:0;font-size:12px;color:#D9CCB8;line-height:1.5}
 .small{font-size:12px;color:var(--muted);line-height:1.55}
 
-nav.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);background:var(--card);padding:6px 8px calc(8px + var(--safe-b))}
+nav.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);background:var(--card);padding:6px 8px calc(8px + var(--safe-b))}
 nav.tabs button{min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:none;background:transparent;color:var(--muted);font-size:11px;font-weight:500}
 nav.tabs button[aria-current="page"]{color:var(--deep);font-weight:700}
 nav.tabs svg{stroke:currentColor}
+
+/* side drawer (settings) */
+.menuBtn{width:44px;height:44px;flex:none;display:flex;align-items:center;justify-content:center;border:none;border-radius:14px;background:transparent;color:var(--ink);margin-left:-8px}
+.menuBtn:active{background:var(--key2)}
+.mapHead .menuBtn{margin-left:-10px;margin-right:2px}
+#dim{position:fixed;inset:0;z-index:1700;background:rgba(43,36,32,.45);opacity:0;visibility:hidden;transition:opacity .22s ease,visibility .22s}
+#dim.on,#dim.drag{opacity:1;visibility:visible}
+#v-set{position:fixed;top:0;bottom:0;left:max(0px,calc(50vw - 240px));width:min(86vw,360px);z-index:1800;display:flex;background:var(--ground);box-shadow:8px 0 30px rgba(43,36,32,.18);border-radius:0 24px 24px 0;transform:translateX(-110%);visibility:hidden;transition:transform .24s ease,visibility .24s}
+#v-set.on,#v-set.drag{transform:none;visibility:visible}
+#v-set.drag{transform:translateX(-110%)}
+#v-set header.top{padding-left:18px;padding-right:10px}
+@media (prefers-reduced-motion:reduce){#v-set,#dim{transition:none}}
 
 /* sheets */
 .sheet{position:fixed;inset:0;z-index:2000;display:none;flex-direction:column;justify-content:flex-end;background:rgba(43,36,32,.45)}
@@ -206,8 +219,7 @@ textarea.inp{padding:12px 14px;min-height:80px;resize:vertical}
 <!-- 계산기 -->
 <section class="view on" id="v-calc" aria-labelledby="tab-calc">
   <header class="top">
-    <div class="brand">
-      <svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true"><use href="#bottari"/></svg>
+    <div class="brand"><button class="menuBtn" type="button" data-t-label="menu" aria-label="메뉴" aria-controls="v-set" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
       <div><b data-t="app"></b><small>TRIP BOTTARI</small></div>
     </div>
     <button class="pill" id="curBtn" type="button" aria-haspopup="dialog">
@@ -237,7 +249,7 @@ textarea.inp{padding:12px 14px;min-height:80px;resize:vertical}
 <!-- 기록 -->
 <section class="view" id="v-rec" aria-labelledby="tab-rec">
   <header class="top">
-    <div><div class="h1" data-t="tabRec"></div><div class="sub" id="recSub"></div></div>
+    <div style="display:flex;align-items:center;gap:6px"><button class="menuBtn" type="button" data-t-label="menu" aria-label="메뉴" aria-controls="v-set" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div><div class="h1" data-t="tabRec"></div><div class="sub" id="recSub"></div></div></div>
   </header>
   <div class="total"><div><div class="t1" data-t="total"></div><div class="t2" id="totHome"></div></div><div class="t3" id="totSub"></div></div>
   <button class="pend" type="button" id="pendBtn" hidden><span id="pendTxt"></span><span id="pendAct"></span></button>
@@ -254,7 +266,7 @@ textarea.inp{padding:12px 14px;min-height:80px;resize:vertical}
   <div id="mapWrap">
     <div id="map" role="region" aria-label="map"></div>
     <div class="mapTop">
-      <div class="mapHead"><div><div class="h1" style="font-size:22px" data-t="tabMap"></div><div class="sub" id="mapSub"></div></div><div class="tot" id="mapTot"></div></div>
+      <div class="mapHead"><div style="display:flex;align-items:center;gap:4px"><button class="menuBtn" type="button" data-t-label="menu" aria-label="메뉴" aria-controls="v-set" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div><div class="h1" style="font-size:22px" data-t="tabMap"></div><div class="sub" id="mapSub"></div></div></div><div class="tot" id="mapTot"></div></div>
       <div class="chips" id="dayChips" role="group"></div>
     </div>
     <div class="mapEmpty" id="mapEmpty" hidden></div>
@@ -275,8 +287,9 @@ textarea.inp{padding:12px 14px;min-height:80px;resize:vertical}
 </section>
 
 <!-- 설정 -->
-<section class="view" id="v-set" aria-labelledby="tab-set">
-  <header class="top"><div class="h1" data-t="tabSet"></div></header>
+<div id="dim" aria-hidden="true"></div>
+<section class="view" id="v-set" role="dialog" aria-modal="true" aria-labelledby="setTitle" aria-hidden="true">
+  <header class="top"><div class="h1" id="setTitle" data-t="tabSet"></div><button class="ghost" type="button" id="drawerClose" data-t="close" style="font-size:14px;min-height:44px;padding:0 10px"></button></header>
   <div class="scroll" style="padding:4px 16px 20px">
     <section class="sec"><span class="lbl" data-t="lang"></span><div class="box" id="langBox"></div></section>
     <section class="sec"><span class="lbl" data-t="homeCur"></span>
@@ -310,7 +323,7 @@ textarea.inp{padding:12px 14px;min-height:80px;resize:vertical}
     </section>
     <button class="opt box" type="button" id="howBtn" style="margin-bottom:16px;min-height:52px;padding:0 16px"><span class="o1" data-t="howAdd"></span><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke="#6E6258" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <p class="small" style="margin:0 6px 6px" data-t="privacy"></p>
-    <p class="small" style="margin:0 6px 6px"><span data-t="maker"></span> cybok002 · v<span id="ver"></span></p>
+    <p class="small" style="margin:0 6px 6px"><span data-t="maker"></span> SAMFLO · v<span id="ver"></span></p>
     <p class="small" style="margin:0 6px">Map © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> · Rates <a href="https://frankfurter.dev" target="_blank" rel="noopener">Frankfurter</a></p>
   </div>
 </section>
@@ -319,7 +332,6 @@ textarea.inp{padding:12px 14px;min-height:80px;resize:vertical}
   <button type="button" id="tab-calc" data-view="calc" aria-current="page"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8 7h8M8.5 12h1M11.5 12h1M14.5 12h1M8.5 16h1M11.5 16h1M14.5 16h1"/></svg><span data-t="tabCalc"></span></button>
   <button type="button" id="tab-rec" data-view="rec"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v16H6z M9 8h6M9 12h6M9 16h4"/></svg><span data-t="tabRec"></span></button>
   <button type="button" id="tab-map" data-view="map"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></svg><span data-t="tabMap"></span></button>
-  <button type="button" id="tab-set" data-view="set"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"/></svg><span data-t="tabSet"></span></button>
 </nav>
 </div>
 

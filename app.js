@@ -1,7 +1,7 @@
 /* 여행 보따리 · TRIP BOTTARI */
 (function () {
   'use strict';
-  var VERSION = '1.0.2';
+  var VERSION = '1.1.0';
   var CFG = window.TB_CONFIG || {};
   var $ = function (id) { return document.getElementById(id); };
 
@@ -9,7 +9,7 @@
   var TEXT = {
     ko: {
       app: '여행 보따리', reset: '초기화', local: '현지 금액', home: '내 통화', pack: '보따리에 담기',
-      tabCalc: '계산기', tabRec: '기록', tabMap: '지도', tabSet: '설정',
+      tabCalc: '계산기', tabRec: '기록', tabMap: '지도', tabSet: '설정', menu: '메뉴',
       ref: '참고 환율 · 카드 금액과 다를 수 있음', offline: '오프라인 · 마지막 환율', noRate: '환율 없음 · 기록할 때 직접 입력', sample: '',
       pickTravel: '여행지 통화', pickHome: '내 통화', search: '나라 또는 통화 검색', close: '닫기', back: '한 글자 지우기',
       total: '총 지출', quick: '빠른 촬영', manual: '직접 입력', wait: '금액 입력 대기', fillNow: '모아서 입력', showAll: '전체 보기',
@@ -38,11 +38,12 @@
       inTitle: '여기서는 설치가 안 돼요', inBody: '카카오톡·인스타그램 같은 앱 안에서 열린 화면이에요. 사파리나 크롬에서 열어 주세요.', openExt: '다른 브라우저로 열기', copy: '주소 복사', copied: '주소를 복사했어요',
       pcTitle: '휴대폰용 앱이에요', pcBody: '휴대폰에서 이 주소를 열어 홈 화면에 추가해 주세요.', doneTitle: '이미 홈 화면 앱으로 쓰고 있어요', ok: '알겠어요',
       offlineNow: '오프라인이에요 · 마지막 환율로 계산해요',
-      sameCur: '내 통화 그대로 · 환산 없이 바로 담아요'
+      sameCur: '내 통화 그대로 · 환산 없이 바로 담아요',
+      langKo: '한국어', langEn: '영어', langJa: '일본어'
     },
     en: {
       app: 'Trip Bottari', reset: 'Clear', local: 'Local amount', home: 'Home currency', pack: 'Pack it',
-      tabCalc: 'Convert', tabRec: 'Spending', tabMap: 'Map', tabSet: 'Settings',
+      tabCalc: 'Convert', tabRec: 'Spending', tabMap: 'Map', tabSet: 'Settings', menu: 'Menu',
       ref: 'Reference rate · may differ from your card', offline: 'Offline · last saved rate', noRate: 'No rate yet · enter it when saving', sample: '',
       pickTravel: 'Travel currency', pickHome: 'Home currency', search: 'Search country or currency', close: 'Close', back: 'Delete',
       total: 'Total spent', quick: 'Quick photo', manual: 'Type it', wait: 'waiting for amount', fillNow: 'Fill in now', showAll: 'Show all',
@@ -71,7 +72,42 @@
       inTitle: 'Can’t install from here', inBody: 'This page is open inside another app. Please open it in Safari or Chrome.', openExt: 'Open in browser', copy: 'Copy link', copied: 'Link copied',
       pcTitle: 'Made for phones', pcBody: 'Open this address on your phone and add it to the home screen.', doneTitle: 'You’re already using the app', ok: 'Got it',
       offlineNow: 'You’re offline · using the last saved rate',
-      sameCur: 'Your home currency · packed as is'
+      sameCur: 'Your home currency · packed as is',
+      langKo: 'Korean', langEn: 'English', langJa: 'Japanese'
+    },
+    ja: {
+      app: '旅のボッタリ', reset: 'クリア', local: '現地の金額', home: '自国通貨', pack: 'ボッタリに入れる',
+      tabCalc: '計算', tabRec: '記録', tabMap: '地図', tabSet: '設定', menu: 'メニュー',
+      ref: '参考レート · カードの請求額と異なる場合があります', offline: 'オフライン · 最後に保存したレート', noRate: 'レートなし · 記録時に入力してください', sample: '',
+      pickTravel: '旅行先の通貨', pickHome: '自国通貨', search: '国名・通貨で検索', close: '閉じる', back: '1文字消す',
+      total: '合計支出', quick: 'クイック撮影', manual: '手入力', wait: '金額未入力', fillNow: 'まとめて入力', showAll: 'すべて表示',
+      pendN: function (n) { return '金額未入力 ' + n + '件'; }, count: function (n) { return n + '件'; },
+      noRec: 'まだ支出がありません。\n計算画面で金額を入れて「ボッタリに入れる」を押すか、\n「クイック撮影」で写真から残してみましょう。',
+      quickSaved: '写真を保存 · 続けて撮影できます', saved: 'ボッタリに入れました', deleted: '削除しました', enterAmt: '金額を入力',
+      newEnt: '支出を追加', editEnt: '支出を編集', amount: '金額', category: '分類', memo: 'メモ（店名など）', photo: '写真',
+      takePhoto: '撮影', fromAlbum: 'アルバムから', saveAlbum: 'アルバムに保存', removePhoto: '写真を外す', save: '保存', delete: 'この記録を削除', confirmDel: 'この記録を削除しますか？元に戻せません。',
+      manualRate: 'レートを入力', manualRateHint: function (c, h) { return '1 ' + c + ' = ? ' + h; },
+      locFinding: '現在地を取得中…', locOk: '現在地も一緒に保存されます', locNo: '位置情報なしで保存されます', locKeep: '保存済みの位置があります',
+      cats: { food: '食事', cafe: 'カフェ・おやつ', move: '交通', stay: '宿泊', shop: '買い物', sight: '観光', etc: 'その他' },
+      all: 'すべて', places: function (n) { return n + 'か所'; }, noMap: '位置情報のある記録がまだありません。\n支出を追加するときに位置情報を許可すると、ここにピンが立ちます。',
+      directions: 'Googleマップで経路', details: '記録を見る',
+      lang: '言語', auto: '自動', autoSub: 'スマホの言語に合わせます', homeCur: '自国通貨', homeHelp: 'すべての金額がこの通貨に換算されます。',
+      backup: 'バックアップ', lastBackup: '最後のバックアップ', never: 'まだしていません', today: '今日', daysAgo: function (n) { return n + '日前'; },
+      export: '書き出す', import: '読み込む', backupHelp: 'バックアップファイルはスマホの外（iCloud Drive、Googleドライブ、自分宛てのメールなど）に保管してください。スマホをなくしても復元できます。',
+      exported: 'バックアップファイルを作成しました', imported: function (n) { return n + '件を読み込みました'; }, badFile: '旅のボッタリのバックアップファイルではありません',
+      fbTitle: 'ご意見', fbHead: '不便な点・ほしい機能を教えてください', fbBody: '1分で終わります。いただいたご意見はすべて読み、次のアップデートに反映します。', fbForm: '意見を送る', fbMail: 'メールで',
+      q1: 'どの国の旅行で使いましたか？', q2: 'いちばん不便だった点は？', q3: 'あったらいい機能は？', send: '送信', thanks: 'ありがとうございます！受け取りました', fbEmpty: '1つ以上ご記入ください', fbFail: '送信できませんでした。メールでお送りください',
+      howAdd: 'ホーム画面に追加する方法', privacy: '記録・写真・位置情報はこのスマホの中だけに保存され、どこにも送信されません。', maker: '開発',
+      tagline: '旅で使ったお金と写真を\nボッタリ（風呂敷）にまとめて持ち帰りましょう。', f1: '現地の金額をすぐ自国通貨に換算', f2: '写真1枚と一緒に支出を記録', f3: 'お金を使った場所が地図にピンで',
+      warn: '記録を始める前に、まずホーム画面に追加してください。iPhoneではSafariとホーム画面のアプリで記録が別々に保存されます。', add: 'ホーム画面に追加', later: 'あとで',
+      laterWarn: 'ホーム画面に追加する前の記録は、ホーム画面のアプリには移りません', installed: 'インストールしました！ホーム画面のボッタリアイコンから開いてください',
+      iosTitle: 'iPhoneでの追加方法', ios1: '共有ボタンを押します（Safariは画面下、Chromeはアドレスバー右）', ios2: '「ホーム画面に追加」を選びます', ios3: '右上の「追加」を押せば完了',
+      andTitle: 'ホーム画面に追加', and1: 'ブラウザ右上の ⋮ メニューを押します', and2: '「ホーム画面に追加」または「アプリをインストール」を選びます',
+      inTitle: 'ここではインストールできません', inBody: 'LINE・Instagramなどのアプリ内で開いた画面です。SafariかChromeで開いてください。', openExt: '別のブラウザで開く', copy: 'URLをコピー', copied: 'URLをコピーしました',
+      pcTitle: 'スマホ用のアプリです', pcBody: 'スマホでこのURLを開き、ホーム画面に追加してください。', doneTitle: 'すでにホーム画面のアプリで使っています', ok: 'わかりました',
+      offlineNow: 'オフラインです · 最後のレートで計算します',
+      sameCur: '自国通貨のまま · 換算せずに記録します',
+      langKo: '韓国語', langEn: '英語', langJa: '日本語'
     }
   };
 
@@ -182,7 +218,7 @@
   var dnCur = {}, dnReg = {};
   function curName(code, lg) {
     lg = lg || lang;
-    try { if (!dnCur[lg]) dnCur[lg] = new Intl.DisplayNames([lg === 'ko' ? 'ko' : 'en'], { type: 'currency' }); return dnCur[lg].of(code) || code; } catch (e) { return code; }
+    try { if (!dnCur[lg]) dnCur[lg] = new Intl.DisplayNames([lg], { type: 'currency' }); return dnCur[lg].of(code) || code; } catch (e) { return code; }
   }
   function regName(cc, lg) {
     try { if (!dnReg[lg]) dnReg[lg] = new Intl.DisplayNames([lg], { type: 'region' }); return dnReg[lg].of(cc) || ''; } catch (e) { return ''; }
@@ -193,7 +229,7 @@
     var o = short ? { month: 'short', day: 'numeric' } : { month: 'long', day: 'numeric', weekday: 'short' };
     return new Intl.DateTimeFormat(locale, o).format(new Date(ts));
   }
-  function timeLabel(ts) { return new Intl.DateTimeFormat(locale, { hour: '2-digit', minute: '2-digit', hour12: lang !== 'ko' }).format(new Date(ts)); }
+  function timeLabel(ts) { return new Intl.DateTimeFormat(locale, { hour: '2-digit', minute: '2-digit', hour12: lang === 'en' }).format(new Date(ts)); }
 
   function homeVal(e) {
     if (e.amt == null) return null;
@@ -220,7 +256,8 @@
   document.addEventListener('keydown', function (ev) {
     var open = document.querySelector('.sheet.on');
     if (ev.key === 'Escape' && open) { closeSheet(open.id); return; }
-    if (open || view !== 'calc' || $('welcome').classList.contains('on')) return;
+    if (ev.key === 'Escape' && drawerOn()) { closeDrawer(); return; }
+    if (open || drawerOn() || view !== 'calc' || $('welcome').classList.contains('on')) return;
     if (/^[0-9]$/.test(ev.key)) press(ev.key);
     else if (ev.key === '.' || ev.key === ',') press('.');
     else if (ev.key === 'Backspace') press('back');
@@ -250,11 +287,14 @@
 
   /* ---------- 언어 ---------- */
   function applyLang() {
-    lang = S.lang === 'auto' ? (/^ko/i.test(navigator.language || '') ? 'ko' : 'en') : S.lang;
-    T = TEXT[lang]; locale = lang === 'ko' ? 'ko-KR' : (navigator.language && !/^ko/i.test(navigator.language) ? navigator.language : 'en-US');
+    var nl = navigator.language || '';
+    lang = S.lang === 'auto' ? (/^ko/i.test(nl) ? 'ko' : /^ja/i.test(nl) ? 'ja' : 'en') : S.lang;
+    if (!TEXT[lang]) lang = 'en';
+    T = TEXT[lang]; locale = lang === 'ko' ? 'ko-KR' : lang === 'ja' ? 'ja-JP' : (nl && /^en/i.test(nl) ? nl : 'en-US');
     document.documentElement.lang = lang;
     document.querySelectorAll('[data-t]').forEach(function (n) { var v = T[n.getAttribute('data-t')]; if (typeof v === 'string') n.textContent = v; });
     $('clearBtn').setAttribute('aria-label', T.reset);
+    document.querySelectorAll('[data-t-label]').forEach(function (n) { var v = T[n.getAttribute('data-t-label')]; if (typeof v === 'string') n.setAttribute('aria-label', v); });
     $('curSearch').placeholder = T.search;
   }
 
@@ -616,7 +656,7 @@
     var e = gr.items[0], multi = gr.items.length > 1;
     var u = photoUrl(e), ph = $('mcPh');
     if (u) { ph.src = u; ph.alt = T.photo; ph.style.display = ''; } else { ph.removeAttribute('src'); ph.style.display = 'none'; }
-    $('mcPl').textContent = multi ? (e.memo || T.cats[e.cat] || T.cats.etc) + (lang === 'ko' ? ' 외 ' + (gr.items.length - 1) + '건' : ' +' + (gr.items.length - 1)) : (e.memo || T.cats[e.cat] || T.cats.etc);
+    $('mcPl').textContent = multi ? (e.memo || T.cats[e.cat] || T.cats.etc) + (lang === 'ko' ? ' 외 ' + (gr.items.length - 1) + '건' : lang === 'ja' ? ' ほか' + (gr.items.length - 1) + '件' : ' +' + (gr.items.length - 1)) : (e.memo || T.cats[e.cat] || T.cats.etc);
     $('mcMt').textContent = dayLabel(e.ts, true) + ' ' + timeLabel(e.ts) + ' · ' + (T.cats[e.cat] || T.cats.etc);
     var h = homeVal(e);
     $('mcHm').textContent = multi ? groupLabel(gr).replace(/ · \d+$/, '') : (e.amt == null ? T.wait : (h == null ? fmt(e.amt, e.cur) : fmt(h, S.home)));
@@ -640,7 +680,7 @@
   /* ---------- 설정 ---------- */
   function renderSet() {
     var box = $('langBox'); box.textContent = '';
-    [{ id: 'auto', a: T.auto, b: T.autoSub }, { id: 'ko', a: '한국어', b: 'Korean' }, { id: 'en', a: 'English', b: '영어' }].forEach(function (o) {
+    [{ id: 'auto', a: T.auto, b: T.autoSub }, { id: 'ko', a: '한국어', b: T.langKo }, { id: 'en', a: 'English', b: T.langEn }, { id: 'ja', a: '日本語', b: T.langJa }].forEach(function (o) {
       var on = S.lang === o.id;
       var b = el('button', { type: 'button', class: 'opt', 'aria-pressed': on ? 'true' : 'false' }, [el('span', null, [el('span', { class: 'o1', text: o.a }), el('span', { class: 'o2', text: o.b })])]);
       if (on) { var ck = document.createElement('span'); ck.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#9E2F20" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>'; b.appendChild(ck); }
@@ -651,7 +691,7 @@
     var lb = S.lastBackup;
     if (!lb) $('lastBk').textContent = T.never;
     else { var d = Math.floor((startOfDay(Date.now()) - startOfDay(lb)) / 86400000); $('lastBk').textContent = d <= 0 ? T.today : T.daysAgo(d); }
-    $('fbMail').href = 'mailto:' + (CFG.feedbackEmail || '') + '?subject=' + encodeURIComponent('[' + (lang === 'ko' ? '여행 보따리' : 'Trip Bottari') + '] ' + (lang === 'ko' ? '의견' : 'Feedback'));
+    $('fbMail').href = 'mailto:' + (CFG.feedbackEmail || '') + '?subject=' + encodeURIComponent('[' + T.app + '] ' + T.fbTitle);
     $('ver').textContent = VERSION;
   }
   function startOfDay(t) { var d = new Date(t); d.setHours(0, 0, 0, 0); return d.getTime(); }
@@ -795,14 +835,77 @@
 
   /* ---------- 탭 ---------- */
   function go(v) {
+    if (v === 'set') { openDrawer(); return; }
     view = v;
-    ['calc', 'rec', 'map', 'set'].forEach(function (k) {
+    ['calc', 'rec', 'map'].forEach(function (k) {
       $('v-' + k).classList.toggle('on', k === v);
       var t = $('tab-' + k); if (k === v) t.setAttribute('aria-current', 'page'); else t.removeAttribute('aria-current');
     });
     renderAll();
   }
   document.querySelectorAll('nav.tabs button').forEach(function (b) { b.addEventListener('click', function () { go(b.getAttribute('data-view')); }); });
+
+  /* ---------- 서랍 메뉴 (설정) ---------- */
+  var drawerHist = false;
+  function drawerOn() { return $('v-set').classList.contains('on'); }
+  function setDrawer(open) {
+    var d = $('v-set');
+    d.style.transition = ''; d.style.transform = '';
+    d.classList.toggle('on', open); $('dim').classList.toggle('on', open); $('dim').style.opacity = '';
+    d.setAttribute('aria-hidden', open ? 'false' : 'true');
+    document.querySelectorAll('.menuBtn').forEach(function (b) { b.setAttribute('aria-expanded', open ? 'true' : 'false'); });
+  }
+  function openDrawer() {
+    if (drawerOn()) return;
+    lastFocus = document.activeElement; renderSet(); setDrawer(true);
+    try { history.pushState({ tbDrawer: 1 }, ''); drawerHist = true; } catch (e) {}
+    setTimeout(function () { try { $('drawerClose').focus({ preventScroll: true }); } catch (e) {} }, 60);
+  }
+  function closeDrawer(fromPop) {
+    if (!drawerOn()) return;
+    setDrawer(false);
+    if (drawerHist && !fromPop) { drawerHist = false; try { history.back(); } catch (e) {} }
+    drawerHist = false;
+    if (lastFocus && lastFocus.focus) try { lastFocus.focus({ preventScroll: true }); } catch (e) {}
+  }
+  window.addEventListener('popstate', function () { if (drawerOn()) closeDrawer(true); });
+  document.querySelectorAll('.menuBtn').forEach(function (b) { b.addEventListener('click', openDrawer); });
+  $('drawerClose').addEventListener('click', function () { closeDrawer(); });
+  $('dim').addEventListener('click', function () { closeDrawer(); });
+  // 손가락으로 밀어서 열고 닫기: 왼쪽 끝에서 오른쪽으로 밀면 열리고, 서랍을 왼쪽으로 밀면 닫혀요.
+  (function () {
+    var EDGE = 24, sx = 0, sy = 0, mode = '', w = 0, d = $('v-set'), dim = $('dim');
+    function blocked() { return document.querySelector('.sheet.on') || $('welcome').classList.contains('on'); }
+    document.addEventListener('touchstart', function (e) {
+      if (e.touches.length !== 1 || blocked()) { mode = ''; return; }
+      var t = e.touches[0], appL = $('app').getBoundingClientRect().left;
+      sx = t.clientX; sy = t.clientY; w = d.offsetWidth || 320;
+      if (drawerOn()) mode = 'close?';
+      else if (sx - appL <= EDGE) mode = 'open?';
+      else mode = '';
+    }, { passive: true });
+    document.addEventListener('touchmove', function (e) {
+      if (!mode) return;
+      var t = e.touches[0], dx = t.clientX - sx, dy = t.clientY - sy;
+      if (mode === 'open?' || mode === 'close?') {
+        if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+        if (Math.abs(dy) > Math.abs(dx)) { mode = ''; return; }
+        if (mode === 'open?' && dx > 0) { mode = 'opening'; renderSet(); d.classList.add('drag'); dim.classList.add('drag'); }
+        else if (mode === 'close?' && dx < 0) { mode = 'closing'; d.classList.add('drag'); dim.classList.add('drag'); }
+        else { mode = ''; return; }
+      }
+      var x = mode === 'opening' ? Math.min(0, -w + dx) : Math.min(0, dx);
+      d.style.transition = 'none'; d.style.transform = 'translateX(' + x + 'px)';
+      dim.style.transition = 'none'; dim.style.opacity = String((w + x) / w);
+    }, { passive: true });
+    document.addEventListener('touchend', function (e) {
+      if (mode !== 'opening' && mode !== 'closing') { mode = ''; return; }
+      var dx = (e.changedTouches[0] || {}).clientX - sx, m = mode; mode = '';
+      d.classList.remove('drag'); dim.classList.remove('drag'); dim.style.transition = '';
+      if (m === 'opening') { if (dx > Math.min(90, w * 0.3)) openDrawer(); else setDrawer(false); }
+      else { if (dx < -Math.min(90, w * 0.3)) closeDrawer(); else setDrawer(true); }
+    });
+  })();
 
   function renderAll() {
     renderKeys(); renderCalc(); renderRec(); renderSet();
