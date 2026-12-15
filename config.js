@@ -4,7 +4,7 @@ window.TB_CONFIG = {
   supabaseUrl: 'https://iddurqzhcmykrjropwnh.supabase.co',
   supabaseKey: 'sb_publishable_42YWSx-B3U5pDVJxiAi_Vw_KQVCanxC',
   // 의견 메일 주소
-  feedbackEmail: 'cybok002@gmail.com',
+  feedbackEmail: 'kamille@samflo.kr',
   // 앱 공식 주소 (도메인 연결 후 바꿔 주세요)
   siteUrl: 'https://trip-bottari.com'
 };
