@@ -55,11 +55,12 @@ a{color:var(--deep)}
 </ul>
 <p>카메라와 위치 권한은 이용자가 기록을 남길 때에만 사용하며, 허용하지 않아도 앱을 쓸 수 있습니다.</p>
 
-<h2>3. 회사가 받는 정보: 의견 보내기를 쓸 때만</h2>
-<p>이용자가 직접 "의견 남기기"를 눌러 보낼 때에만 아래 정보를 받습니다.</p>
+<h2>3. 회사가 받는 정보</h2>
+<p>회사가 받는 정보는 아래 두 가지뿐입니다.</p>
 <table>
 <tr><th>항목</th><th>목적</th><th>보관 기간</th></tr>
-<tr><td>이용자가 적은 답변(여행한 나라, 불편한 점, 바라는 기능), 앱 언어, 내 통화, 앱 버전, 브라우저·기기 종류 정보</td><td>불편 사항 확인과 앱 개선</td><td>받은 날부터 1년, 또는 삭제 요청 시 즉시 삭제</td></tr>
+<tr><td>앱을 처음 실행했다는 사실(날짜, 앱 언어, 설치 경로: 스토어·홈 화면·웹, 앱 버전). 기기마다 처음 한 번만 보내며, 누구인지 알아볼 수 있는 정보는 없습니다.</td><td>앱을 쓰는 사람 수 파악</td><td>받은 날부터 1년</td></tr>
+<tr><td>이용자가 적은 답변(여행한 나라, 불편한 점, 바라는 기능), 앱 언어, 내 통화, 앱 버전, 브라우저·기기 종류 정보</td><td>불편 사항 확인과 앱 개선 (이용자가 직접 "의견 남기기"를 눌러 보낼 때만)</td><td>받은 날부터 1년, 또는 삭제 요청 시 즉시 삭제</td></tr>
 </table>
 <p>이 정보에는 이름이나 연락처가 포함되지 않습니다. 이메일로 의견을 보내는 경우에는 보낸 이메일 주소와 내용을 받으며, 답변과 앱 개선에만 쓰고 같은 기간 보관합니다.</p>
 
@@ -69,13 +70,13 @@ a{color:var(--deep)}
 <li>환율 정보: Frankfurter (frankfurter.dev)</li>
 <li>지도 이미지: OpenStreetMap</li>
 <li>글꼴: Google Fonts</li>
-<li>의견 저장: Supabase (의견 보내기를 쓸 때만)</li>
+<li>의견·첫 실행 정보 저장: Supabase</li>
 <li>앱 배포: Vercel</li>
 </ul>
 <p>지도의 "구글 지도로 길찾기"를 누르면 해당 장소의 좌표가 구글 지도로 전달됩니다. 이용자가 직접 누를 때만 일어납니다.</p>
 
 <h2>5. 개인정보의 제3자 제공과 위탁</h2>
-<p>회사는 이용자의 정보를 제3자에게 팔거나 제공하지 않습니다. 의견 정보의 저장을 위해 Supabase(미국)의 서버를 이용하며, 그 밖의 위탁은 없습니다. 광고나 사용 추적 도구를 쓰지 않습니다.</p>
+<p>회사는 이용자의 정보를 제3자에게 팔거나 제공하지 않습니다. 의견과 첫 실행 정보의 저장을 위해 Supabase(미국)의 서버를 이용하며, 그 밖의 위탁은 없습니다. 광고나 사용 추적 도구를 쓰지 않습니다.</p>
 
 <h2>6. 정보의 삭제 방법</h2>
 <ul>
@@ -117,11 +118,12 @@ a{color:var(--deep)}
 </ul>
 <p>Camera and location permissions are used only while you make a record. You can use the app without granting them.</p>
 
-<h2>3. Data we receive: only when you send feedback</h2>
-<p>We receive the following only when you choose to send feedback in the app.</p>
+<h2>3. Data we receive</h2>
+<p>We receive only the two items below.</p>
 <table>
 <tr><th>Data</th><th>Purpose</th><th>Retention</th></tr>
-<tr><td>Your answers (country visited, what was inconvenient, features you want), app language, home currency, app version, browser and device type</td><td>To understand problems and improve the app</td><td>1 year from receipt, or deleted immediately on request</td></tr>
+<tr><td>The fact that the app was opened for the first time (date, app language, install route: store, home screen or web, app version). Sent once per device, with nothing that identifies you.</td><td>To know how many people use the app</td><td>1 year from receipt</td></tr>
+<tr><td>Your answers (country visited, what was inconvenient, features you want), app language, home currency, app version, browser and device type</td><td>To understand problems and improve the app (only when you choose to send feedback)</td><td>1 year from receipt, or deleted immediately on request</td></tr>
 </table>
 <p>This does not include your name or contact details. If you send feedback by email, we receive your email address and message, use them only to reply and improve the app, and keep them for the same period.</p>
 
@@ -131,13 +133,13 @@ a{color:var(--deep)}
 <li>Exchange rates: Frankfurter (frankfurter.dev)</li>
 <li>Map images: OpenStreetMap</li>
 <li>Fonts: Google Fonts</li>
-<li>Feedback storage: Supabase (only when you send feedback)</li>
+<li>Feedback and first-launch storage: Supabase</li>
 <li>Hosting: Vercel</li>
 </ul>
 <p>If you tap "Directions in Google Maps," the coordinates of that place are sent to Google Maps. This happens only when you tap it.</p>
 
 <h2>5. Sharing</h2>
-<p>We do not sell or share your data with third parties. Feedback is stored on Supabase servers (United States). We use no advertising or tracking tools.</p>
+<p>We do not sell or share your data with third parties. Feedback and first-launch records are stored on Supabase servers (United States). We use no advertising or tracking tools.</p>
 
 <h2>6. Deleting your data</h2>
 <ul>
@@ -178,11 +180,12 @@ a{color:var(--deep)}
 </ul>
 <p>カメラと位置情報の許可は、記録を残すときにだけ使います。許可しなくても本アプリは使えます。</p>
 
-<h2>3. 当社が受け取る情報：ご意見を送るときだけ</h2>
-<p>利用者が自ら「意見を送る」を押したときにだけ、次の情報を受け取ります。</p>
+<h2>3. 当社が受け取る情報</h2>
+<p>当社が受け取る情報は次の2つだけです。</p>
 <table>
 <tr><th>項目</th><th>目的</th><th>保管期間</th></tr>
-<tr><td>利用者の回答（旅行した国、不便な点、ほしい機能）、アプリの言語、自国通貨、アプリのバージョン、ブラウザ・端末の種類</td><td>不便な点の確認とアプリの改善</td><td>受領日から1年、または削除依頼があり次第すぐに削除</td></tr>
+<tr><td>アプリを初めて起動したこと（日付、アプリの言語、インストール経路：ストア・ホーム画面・ウェブ、アプリのバージョン）。端末ごとに初回だけ送信し、個人を特定できる情報は含みません。</td><td>利用者数の把握</td><td>受領日から1年</td></tr>
+<tr><td>利用者の回答（旅行した国、不便な点、ほしい機能）、アプリの言語、自国通貨、アプリのバージョン、ブラウザ・端末の種類</td><td>不便な点の確認とアプリの改善（利用者が自ら「意見を送る」を押したときだけ）</td><td>受領日から1年、または削除依頼があり次第すぐに削除</td></tr>
 </table>
 <p>この情報に氏名や連絡先は含まれません。メールでご意見をいただいた場合は、メールアドレスと内容を受け取り、返信とアプリの改善にのみ使い、同じ期間保管します。</p>
 
@@ -192,13 +195,13 @@ a{color:var(--deep)}
 <li>為替レート：Frankfurter（frankfurter.dev）</li>
 <li>地図画像：OpenStreetMap</li>
 <li>フォント：Google Fonts</li>
-<li>ご意見の保存：Supabase（ご意見を送るときのみ）</li>
+<li>ご意見・初回起動情報の保存：Supabase</li>
 <li>アプリの配信：Vercel</li>
 </ul>
 <p>地図で「Googleマップで経路」を押すと、その場所の座標がGoogleマップに渡されます。利用者が押したときだけ行われます。</p>
 
 <h2>5. 第三者提供と委託</h2>
-<p>当社は利用者の情報を第三者に販売・提供しません。ご意見の保存にSupabase（米国）のサーバーを利用しており、それ以外の委託はありません。広告や利用追跡のツールは使いません。</p>
+<p>当社は利用者の情報を第三者に販売・提供しません。ご意見と初回起動情報の保存にSupabase（米国）のサーバーを利用しており、それ以外の委託はありません。広告や利用追跡のツールは使いません。</p>
 
 <h2>6. 情報の削除方法</h2>
 <ul>

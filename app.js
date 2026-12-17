@@ -1,7 +1,7 @@
 /* 여행 보따리 · TRIP BOTTARI */
 (function () {
   'use strict';
-  var VERSION = '1.1.1';
+  var VERSION = '1.1.2';
   var CFG = window.TB_CONFIG || {};
   var $ = function (id) { return document.getElementById(id); };
 
@@ -928,5 +928,20 @@
   if ('serviceWorker' in navigator && location.protocol === 'https:' || location.hostname === 'localhost') {
     if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(function () {});
   }
+  /* ---------- 처음 실행 익명 집계 (기기마다 경로별 한 번, 개인 정보 없음) ---------- */
+  function countFirstRun() {
+    try {
+      if (!CFG.supabaseUrl || !CFG.supabaseKey || !window.fetch) return;
+      if (/[?&]src=store\b/.test(location.search) || document.referrer.indexOf('android-app://') === 0) localStorage.setItem('tb_store', '1');
+      var mode = localStorage.getItem('tb_store') && isStandalone() ? 'store' : isStandalone() ? 'home' : 'web';
+      var key = 'tb_counted_' + mode;
+      if (localStorage.getItem(key)) return;
+      fetch(CFG.supabaseUrl.replace(/\/$/, '') + '/rest/v1/installs', {
+        method: 'POST', headers: { apikey: CFG.supabaseKey, Authorization: 'Bearer ' + CFG.supabaseKey, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+        body: JSON.stringify({ lang: lang, mode: mode, ver: VERSION })
+      }).then(function (r) { if (r.ok) localStorage.setItem(key, '1'); }).catch(function () {});
+    } catch (e) {}
+  }
+  setTimeout(countFirstRun, 4000);
   window.__tb = { version: VERSION, settings: function () { return S; } };
 })();
