@@ -1,7 +1,7 @@
 /* 여행 보따리 · TRIP BOTTARI */
 (function () {
   'use strict';
-  var VERSION = '1.1.2';
+  var VERSION = '1.2.0';
   var CFG = window.TB_CONFIG || {};
   var $ = function (id) { return document.getElementById(id); };
 
@@ -24,9 +24,9 @@
       all: '전체', places: function (n) { return n + '곳'; }, noMap: '위치가 있는 기록이 아직 없어요.\n지출을 담을 때 위치를 허용하면 여기에 핀이 꽂혀요.',
       directions: '구글맵으로 길찾기', details: '기록 보기',
       lang: '언어', auto: '자동', autoSub: '휴대폰 언어를 따라요', homeCur: '내 통화', homeHelp: '모든 금액이 이 통화로 환산돼요.',
-      backup: '백업', lastBackup: '마지막 백업', never: '아직 안 했어요', today: '오늘', daysAgo: function (n) { return n + '일 전'; },
-      export: '내보내기', import: '불러오기', backupHelp: '백업 파일은 휴대폰 밖(iCloud Drive, 구글 드라이브, 카카오톡 나와의 채팅)에 보관하세요. 휴대폰을 잃어버려도 복원할 수 있어요.',
-      exported: '백업 파일을 만들었어요', imported: function (n) { return n + '건을 불러왔어요'; }, badFile: '여행 보따리 백업 파일이 아니에요',
+      backup: '보따리 묶어 두기', lastBackup: '마지막으로 묶은 날', never: '아직 안 했어요', today: '오늘', daysAgo: function (n) { return n + '일 전'; },
+      export: '보내 두기', import: '되살리기', backupHelp: '"보내 두기"를 누르고 카카오톡 "나와의 채팅"으로 보내 두세요. 휴대폰을 바꾸거나 잃어버려도 그 파일로 되살릴 수 있어요. PC에서 열어 볼 수도 있어요.', bkNudge: function (n) { return '아직 묶어 두지 않은 기록 ' + n + '건'; }, bkAct: '지금 묶어 두기', bkLater: '나중에',
+      exported: '보따리를 묶어 두었어요', imported: function (n) { return n + '건을 불러왔어요'; }, badFile: '여행 보따리 파일이 아니에요',
       fbTitle: '의견 보내기', fbHead: '불편한 점, 바라는 점을 알려 주세요', fbBody: '1분이면 끝나요. 보내 주신 의견은 직접 읽고 다음 업데이트에 반영해요.', fbForm: '의견 남기기', fbMail: '메일로',
       q1: '어느 나라 여행에서 쓰셨나요?', q2: '가장 불편했던 점은?', q3: '있었으면 하는 기능은?', send: '보내기', thanks: '고맙습니다! 잘 받았어요', fbEmpty: '한 칸 이상 적어 주세요', fbFail: '보내지 못했어요. 메일로 보내 주세요',
       howAdd: '홈 화면에 추가하는 방법', privacy: '기록과 사진, 위치는 이 휴대폰에만 저장되고 어디에도 전송되지 않아요.', maker: '만든 사람',
@@ -58,9 +58,9 @@
       all: 'All', places: function (n) { return n + (n === 1 ? ' place' : ' places'); }, noMap: 'No entries with a location yet.\nAllow location when packing and pins appear here.',
       directions: 'Directions', details: 'Details',
       lang: 'Language', auto: 'Automatic', autoSub: 'Follows your phone language', homeCur: 'Home currency', homeHelp: 'Every amount is converted into this currency.',
-      backup: 'Backup', lastBackup: 'Last backup', never: 'Not yet', today: 'Today', daysAgo: function (n) { return n + (n === 1 ? ' day ago' : ' days ago'); },
-      export: 'Export', import: 'Restore', backupHelp: 'Keep the backup file off your phone (iCloud Drive, Google Drive, email to yourself) so you can restore it even if the phone is lost.',
-      exported: 'Backup file created', imported: function (n) { return n + ' entries restored'; }, badFile: 'This is not a Trip Bottari backup',
+      backup: 'Keep your bottari safe', lastBackup: 'Last saved', never: 'Not yet', today: 'Today', daysAgo: function (n) { return n + (n === 1 ? ' day ago' : ' days ago'); },
+      export: 'Send a copy', import: 'Restore', backupHelp: 'Tap "Send a copy" and send it to yourself (Google Drive, email, WhatsApp). If you change or lose your phone, restore from that file. You can open it on a computer, too.', bkNudge: function (n) { return n + (n === 1 ? ' entry not saved yet' : ' entries not saved yet'); }, bkAct: 'Save a copy now', bkLater: 'Later',
+      exported: 'Your bottari is saved', imported: function (n) { return n + ' entries restored'; }, badFile: 'This is not a Trip Bottari file',
       fbTitle: 'Feedback', fbHead: 'Tell us what bugs you, or what you wish for', fbBody: 'It takes a minute. Every message is read and shapes the next update.', fbForm: 'Leave feedback', fbMail: 'Email',
       q1: 'Which country did you use it in?', q2: 'What was most inconvenient?', q3: 'What feature would you like?', send: 'Send', thanks: 'Thank you! Received', fbEmpty: 'Please fill in at least one answer', fbFail: 'Couldn’t send. Please use email',
       howAdd: 'How to add to home screen', privacy: 'Your entries, photos and locations stay on this phone and are never sent anywhere.', maker: 'Made by',
@@ -92,9 +92,9 @@
       all: 'すべて', places: function (n) { return n + 'か所'; }, noMap: '位置情報のある記録がまだありません。\n支出を追加するときに位置情報を許可すると、ここにピンが立ちます。',
       directions: 'Googleマップで経路', details: '記録を見る',
       lang: '言語', auto: '自動', autoSub: 'スマホの言語に合わせます', homeCur: '自国通貨', homeHelp: 'すべての金額がこの通貨に換算されます。',
-      backup: 'バックアップ', lastBackup: '最後のバックアップ', never: 'まだしていません', today: '今日', daysAgo: function (n) { return n + '日前'; },
-      export: '書き出す', import: '読み込む', backupHelp: 'バックアップファイルはスマホの外（iCloud Drive、Googleドライブ、自分宛てのメールなど）に保管してください。スマホをなくしても復元できます。',
-      exported: 'バックアップファイルを作成しました', imported: function (n) { return n + '件を読み込みました'; }, badFile: '旅のボッタリのバックアップファイルではありません',
+      backup: 'ボッタリを包んでおく', lastBackup: '最後に包んだ日', never: 'まだしていません', today: '今日', daysAgo: function (n) { return n + '日前'; },
+      export: '送っておく', import: '復元する', backupHelp: '「送っておく」を押して、LINEの「Keepメモ」やGoogleドライブに送っておきましょう。機種変更やスマホをなくしたときも、そのファイルから復元できます。パソコンでも開けます。', bkNudge: function (n) { return 'まだ包んでいない記録が' + n + '件'; }, bkAct: '今すぐ包む', bkLater: 'あとで',
+      exported: 'ボッタリを包んでおきました', imported: function (n) { return n + '件を読み込みました'; }, badFile: '旅のボッタリのファイルではありません',
       fbTitle: 'ご意見', fbHead: '不便な点・ほしい機能を教えてください', fbBody: '1分で終わります。いただいたご意見はすべて読み、次のアップデートに反映します。', fbForm: '意見を送る', fbMail: 'メールで',
       q1: 'どの国の旅行で使いましたか？', q2: 'いちばん不便だった点は？', q3: 'あったらいい機能は？', send: '送信', thanks: 'ありがとうございます！受け取りました', fbEmpty: '1つ以上ご記入ください', fbFail: '送信できませんでした。メールでお送りください',
       howAdd: 'ホーム画面に追加する方法', privacy: '記録・写真・位置情報はこのスマホの中だけに保存され、どこにも送信されません。', maker: '開発',
@@ -391,7 +391,7 @@
   }
   function pickCur(code) {
     if (curMode === 'home') { S.home = code; saveSettings(); }
-    else if (curMode === 'travel') { if (code !== S.cur) amt = '0'; S.cur = code; saveSettings(); }
+    else if (curMode === 'travel') { if (code !== S.cur) { amt = '0'; if (unsaved().length) S.bkAsk = true; } S.cur = code; saveSettings(); }
     if (curPick) curPick(code);
     closeSheet('curSheet'); renderAll();
   }
@@ -582,7 +582,16 @@
         list.appendChild(b);
       });
     });
+    var un = unsaved();
+    if (!onlyPending && un.length && (S.bkSnooze || 0) < Date.now() && (S.bkAsk || Date.now() - un[un.length - 1].ts > 2 * 86400000)) {
+      var go1 = el('button', { type: 'button', class: 'cta', style: 'flex:1;height:44px;font-size:14px;border-radius:12px', text: T.bkAct });
+      var no1 = el('button', { type: 'button', class: 'cta2', style: 'height:44px;font-size:14px;border-radius:12px;padding:0 16px', text: T.bkLater });
+      go1.addEventListener('click', function () { $('exportBtn').click(); });
+      no1.addEventListener('click', function () { S.bkSnooze = Date.now() + 3 * 86400000; S.bkAsk = false; saveSettings(); renderRec(); });
+      list.appendChild(el('div', { class: 'pend', style: 'flex-direction:column;align-items:stretch;gap:10px;padding:14px 16px;margin:16px 0 0;width:100%' }, [el('span', { text: T.bkNudge(un.length) }), el('div', { style: 'display:flex;gap:8px' }, [go1, no1])]));
+    }
   }
+  function unsaved() { var lb = S.lastBackup || 0; return entries.filter(function (e) { return e.ts > lb; }); }
   $('pendBtn').addEventListener('click', function () { onlyPending = !onlyPending; renderRec(); });
 
   /* ---------- 지도 ---------- */
@@ -694,6 +703,7 @@
     $('fbMail').href = 'mailto:' + (CFG.feedbackEmail || '') + '?subject=' + encodeURIComponent('[' + T.app + '] ' + T.fbTitle);
     $('ver').textContent = VERSION;
     $('privLink').href = '/privacy.html?lang=' + lang;
+    $('howBtn').hidden = isStandalone();
   }
   function startOfDay(t) { var d = new Date(t); d.setHours(0, 0, 0, 0); return d.getTime(); }
   $('homeBtn').addEventListener('click', function () { openCur('home'); });
@@ -706,7 +716,7 @@
       var data = JSON.stringify({ app: 'trip-bottari', v: 1, exportedAt: new Date().toISOString(), settings: { home: S.home, cur: S.cur, lang: S.lang }, entries: list });
       var name = 'trip-bottari-backup-' + new Date().toISOString().slice(0, 10) + '.json';
       var blob = new Blob([data], { type: 'application/json' });
-      var done = function () { S.lastBackup = Date.now(); saveSettings(); renderSet(); toast(T.exported); };
+      var done = function () { S.lastBackup = Date.now(); S.bkAsk = false; saveSettings(); renderSet(); toast(T.exported); };
       var file = null; try { file = new File([blob], name, { type: 'application/json' }); } catch (e) {}
       var touch = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
       if (touch && file && navigator.canShare && navigator.canShare({ files: [file] })) {
