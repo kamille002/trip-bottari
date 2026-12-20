@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "com.samflo.tripbottari",
+        "sha256_cert_fingerprints": ["EC:7B:84:E6:F5:BC:BA:5C:EC:CB:08:3A:98:0B:12:96:7B:D7:0D:13:2D:DE:F5:E0:BE:49:95:B9:8E:7D:88:8C"]
+      }
+    }]
