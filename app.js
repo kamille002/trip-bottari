@@ -1,7 +1,7 @@
 /* 여행 보따리 · TRIP BOTTARI */
 (function () {
   'use strict';
-  var VERSION = '1.2.0';
+  var VERSION = '1.2.1';
   var CFG = window.TB_CONFIG || {};
   var $ = function (id) { return document.getElementById(id); };
 
@@ -761,7 +761,7 @@
     };
     if (!CFG.supabaseUrl || !CFG.supabaseKey) { mail(); closeSheet('fbSheet'); return; }
     $('fbSend').disabled = true;
-    fetch(CFG.supabaseUrl.replace(/\/$/, '') + '/rest/v1/feedback', {
+    fetch(CFG.supabaseUrl.replace(/\/$/, '') + '/rest/v1/tb_feedback', {
       method: 'POST', headers: { apikey: CFG.supabaseKey, Authorization: 'Bearer ' + CFG.supabaseKey, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
       body: JSON.stringify({ country: data.country, pain: data.pain, wish: data.wish, lang: lang, home: S.home, app_version: VERSION, ua: navigator.userAgent.slice(0, 300) })
     }).then(function (r) {
@@ -946,7 +946,7 @@
       var mode = localStorage.getItem('tb_store') && isStandalone() ? 'store' : isStandalone() ? 'home' : 'web';
       var key = 'tb_counted_' + mode;
       if (localStorage.getItem(key)) return;
-      fetch(CFG.supabaseUrl.replace(/\/$/, '') + '/rest/v1/installs', {
+      fetch(CFG.supabaseUrl.replace(/\/$/, '') + '/rest/v1/tb_installs', {
         method: 'POST', headers: { apikey: CFG.supabaseKey, Authorization: 'Bearer ' + CFG.supabaseKey, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
         body: JSON.stringify({ lang: lang, mode: mode, ver: VERSION })
       }).then(function (r) { if (r.ok) localStorage.setItem(key, '1'); }).catch(function () {});
