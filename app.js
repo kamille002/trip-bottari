@@ -1,7 +1,7 @@
 /* 여행 보따리 · TRIP BOTTARI */
 (function () {
   'use strict';
-  var VERSION = '1.2.1';
+  var VERSION = '1.2.2';
   var CFG = window.TB_CONFIG || {};
   var $ = function (id) { return document.getElementById(id); };
 
@@ -16,7 +16,7 @@
       pendN: function (n) { return '금액 입력 대기 ' + n + '건'; }, count: function (n) { return n + '건'; },
       noRec: '아직 담은 지출이 없어요.\n계산기에서 금액을 넣고 "보따리에 담기"를 누르거나\n"빠른 촬영"으로 사진부터 남겨 보세요.',
       quickSaved: '사진 저장됨 · 바로 다음 촬영', saved: '보따리에 담았어요', deleted: '지웠어요', enterAmt: '금액 입력',
-      newEnt: '지출 담기', editEnt: '지출 고치기', amount: '금액', category: '분류', memo: '메모 (가게 이름 등)', photo: '사진',
+      newEnt: '지출 담기', editEnt: '지출 고치기', amount: '금액', category: '분류', memo: '메모 (가게 이름 등)', when: '날짜·시간', photo: '사진',
       takePhoto: '촬영', fromAlbum: '앨범에서', saveAlbum: '앨범에 저장', removePhoto: '사진 빼기', save: '저장', delete: '이 기록 지우기', confirmDel: '이 기록을 지울까요? 되돌릴 수 없어요.',
       manualRate: '환율 직접 입력', manualRateHint: function (c, h) { return '1 ' + c + ' = ? ' + h; },
       locFinding: '위치 찾는 중…', locOk: '현재 위치가 함께 저장돼요', locNo: '위치 없이 저장돼요', locKeep: '저장된 위치가 있어요',
@@ -50,7 +50,7 @@
       pendN: function (n) { return n + (n === 1 ? ' photo needs' : ' photos need') + ' an amount'; }, count: function (n) { return n + (n === 1 ? ' entry' : ' entries'); },
       noRec: 'Nothing packed yet.\nEnter an amount and tap "Pack it",\nor start with a "Quick photo".',
       quickSaved: 'Photo saved · take the next one', saved: 'Packed', deleted: 'Deleted', enterAmt: 'Add amount',
-      newEnt: 'Add spending', editEnt: 'Edit spending', amount: 'Amount', category: 'Category', memo: 'Note (shop name etc.)', photo: 'Photo',
+      newEnt: 'Add spending', editEnt: 'Edit spending', amount: 'Amount', category: 'Category', memo: 'Note (shop name etc.)', when: 'Date & time', photo: 'Photo',
       takePhoto: 'Camera', fromAlbum: 'Album', saveAlbum: 'Save to Photos', removePhoto: 'Remove photo', save: 'Save', delete: 'Delete this entry', confirmDel: 'Delete this entry? This can’t be undone.',
       manualRate: 'Enter the rate', manualRateHint: function (c, h) { return '1 ' + c + ' = ? ' + h; },
       locFinding: 'Finding your location…', locOk: 'Your location will be saved', locNo: 'Saving without a location', locKeep: 'Location saved',
@@ -84,7 +84,7 @@
       pendN: function (n) { return '金額未入力 ' + n + '件'; }, count: function (n) { return n + '件'; },
       noRec: 'まだ支出がありません。\n計算画面で金額を入れて「ボッタリに入れる」を押すか、\n「クイック撮影」で写真から残してみましょう。',
       quickSaved: '写真を保存 · 続けて撮影できます', saved: 'ボッタリに入れました', deleted: '削除しました', enterAmt: '金額を入力',
-      newEnt: '支出を追加', editEnt: '支出を編集', amount: '金額', category: '分類', memo: 'メモ（店名など）', photo: '写真',
+      newEnt: '支出を追加', editEnt: '支出を編集', amount: '金額', category: '分類', memo: 'メモ（店名など）', when: '日時', photo: '写真',
       takePhoto: '撮影', fromAlbum: 'アルバムから', saveAlbum: 'アルバムに保存', removePhoto: '写真を外す', save: '保存', delete: 'この記録を削除', confirmDel: 'この記録を削除しますか？元に戻せません。',
       manualRate: 'レートを入力', manualRateHint: function (c, h) { return '1 ' + c + ' = ? ' + h; },
       locFinding: '現在地を取得中…', locOk: '現在地も一緒に保存されます', locNo: '位置情報なしで保存されます', locKeep: '保存済みの位置があります',
@@ -233,8 +233,8 @@
 
   function homeVal(e) {
     if (e.amt == null) return null;
-    if (e.usd != null && perUsd(S.home)) return e.usd * perUsd(S.home);
     if (e.homeFix && e.homeFix.code === S.home) return e.homeFix.val;
+    if (e.usd != null && perUsd(S.home)) return e.usd * perUsd(S.home);
     var c = convert(e.amt, e.cur, S.home); return c;
   }
 
@@ -244,9 +244,12 @@
     clearTimeout(toast._t); toast._t = setTimeout(function () { t.classList.remove('on'); }, ms || 1800);
   }
   var lastFocus = null;
-  function openSheet(id) { lastFocus = document.activeElement; var s = $(id); s.classList.add('on'); var f = s.querySelector('input:not(.sr),button.ghost'); if (f && id !== 'entSheet') setTimeout(function () { try { f.focus({ preventScroll: true }); } catch (e) {} }, 50); }
-  function closeSheet(id) {
+  var sheetDepth = 0, skipPop = 0;
+  function openSheet(id) { lastFocus = document.activeElement; var s = $(id); if (!s.classList.contains('on')) { try { history.pushState({ tbSheet: id }, ''); sheetDepth++; } catch (er) {} } s.classList.add('on'); var f = s.querySelector('input:not(.sr),button.ghost'); if (f && id !== 'entSheet') setTimeout(function () { try { f.focus({ preventScroll: true }); } catch (e) {} }, 50); }
+  function closeSheet(id, fromPop) {
+    if (!$(id).classList.contains('on')) return;
     $(id).classList.remove('on');
+    if (!fromPop && sheetDepth > 0) { sheetDepth--; skipPop++; try { history.back(); } catch (er) { skipPop--; } }
     if (id === 'curSheet' && curMode === 'entry' && entryState) { $('entSheet').classList.add('on'); try { $('eCurBtn').focus({ preventScroll: true }); } catch (e) {} return; }
     if (lastFocus && lastFocus.focus) try { lastFocus.focus({ preventScroll: true }); } catch (e) {}
   }
@@ -462,6 +465,7 @@
     $('entTitle').textContent = isNew ? T.newEnt : T.editEnt;
     $('eAmt').value = e ? (e.amt == null ? '' : String(e.amt)) : (pre && pre.amt) || '';
     $('eMemo').value = e ? e.memo || '' : '';
+    $('eWhen').value = toLocalInput(entryState.ts);
     $('eRate').value = '';
     $('eSave').textContent = isNew ? T.pack : T.save;
     $('eDel').hidden = isNew;
@@ -477,6 +481,7 @@
     openSheet('entSheet');
     if (isNew && !$('eAmt').value) setTimeout(function () { try { $('eAmt').focus(); } catch (er) {} }, 60);
   }
+  function toLocalInput(t) { var d = new Date(t), z = function (n) { return (n < 10 ? '0' : '') + n; }; return d.getFullYear() + '-' + z(d.getMonth() + 1) + '-' + z(d.getDate()) + 'T' + z(d.getHours()) + ':' + z(d.getMinutes()); }
   function renderEntryCats() {
     var box = $('eCats'); box.textContent = '';
     Object.keys(T.cats).forEach(function (k) {
@@ -487,7 +492,8 @@
   }
   function renderEntryPhoto() {
     var img = $('ePhoto'), has = !!entryState.photo;
-    img.hidden = !has; if (has) { img.src = URL.createObjectURL(entryState.photo); img.alt = T.photo; }
+    if (renderEntryPhoto.u) { URL.revokeObjectURL(renderEntryPhoto.u); renderEntryPhoto.u = null; }
+    img.hidden = !has; if (has) { renderEntryPhoto.u = URL.createObjectURL(entryState.photo); img.src = renderEntryPhoto.u; img.alt = T.photo; }
     $('eSaveAlbum').hidden = !has; $('eRmPhoto').hidden = !has;
   }
   function parseAmt(s) { s = String(s || '').replace(/\s/g, ''); if (/,\d{1,2}$/.test(s) && s.indexOf('.') < 0) s = s.replace(',', '.'); s = s.replace(/,/g, ''); var v = parseFloat(s); return isNaN(v) || v < 0 ? null : v; }
@@ -519,13 +525,16 @@
     var st = entryState; if (!st) return;
     var v = parseAmt($('eAmt').value);
     var e = st.original ? Object.assign({}, st.original) : { id: 'e' + st.ts + Math.random().toString(36).slice(2, 6), ts: st.ts };
+    var wt = $('eWhen').value ? new Date($('eWhen').value).getTime() : NaN; if (!isNaN(wt)) e.ts = wt;
     e.cur = st.cur; e.amt = v; e.cat = st.cat; e.memo = $('eMemo').value.trim().slice(0, 80); e.photo = st.photo; e.updated = Date.now();
     e.lat = st.lat; e.lng = st.lng; e.acc = st.acc;
     e.homeFix = null; e.usd = null;
     if (v != null) {
-      var pu = perUsd(st.cur);
+      var pu = perUsd(st.cur), o = st.original;
       if (pu) e.usd = v / pu;
+      if (o && o.amt === v && o.cur === st.cur && o.homeFix && o.homeFix.code === S.home) { e.homeFix = o.homeFix; if (o.usd != null) e.usd = o.usd; }
       else if (st.cur === S.home) e.homeFix = { code: S.home, val: v };
+      else if (pu && perUsd(S.home)) e.homeFix = { code: S.home, val: v / pu * perUsd(S.home) };
       else { var mr = parseAmt($('eRate').value); if (mr) e.homeFix = { code: S.home, val: v * mr }; }
     }
     put(e).then(function () {
@@ -879,7 +888,12 @@
     drawerHist = false;
     if (lastFocus && lastFocus.focus) try { lastFocus.focus({ preventScroll: true }); } catch (e) {}
   }
-  window.addEventListener('popstate', function () { if (drawerOn()) closeDrawer(true); });
+  window.addEventListener('popstate', function () {
+    if (skipPop > 0) { skipPop--; return; }
+    var open = document.querySelector('.sheet.on');
+    if (open && sheetDepth > 0) { sheetDepth--; closeSheet(open.id, true); return; }
+    if (drawerOn()) closeDrawer(true);
+  });
   document.querySelectorAll('.menuBtn').forEach(function (b) { b.addEventListener('click', openDrawer); });
   $('drawerClose').addEventListener('click', function () { closeDrawer(); });
   $('dim').addEventListener('click', function () { closeDrawer(); });
