@@ -1,7 +1,7 @@
 /* 여행 보따리 · TRIP BOTTARI */
 (function () {
   'use strict';
-  var VERSION = '1.2.3';
+  var VERSION = '1.2.4';
   var CFG = window.TB_CONFIG || {};
   var $ = function (id) { return document.getElementById(id); };
 
@@ -21,7 +21,7 @@
       manualRate: '환율 직접 입력', manualRateHint: function (c, h) { return '1 ' + c + ' = ? ' + h; },
       locFinding: '위치 찾는 중…', locOk: '현재 위치가 함께 저장돼요', locNo: '위치 없이 저장돼요', locKeep: '저장된 위치가 있어요',
       cats: { food: '식비', cafe: '카페·간식', move: '교통', stay: '숙박', shop: '쇼핑', sight: '관광', etc: '기타' },
-      all: '전체', places: function (n) { return n + '곳'; }, noMap: '위치가 있는 기록이 아직 없어요.\n지출을 담을 때 위치를 허용하면 여기에 핀이 꽂혀요.',
+      all: '전체', places: function (n) { return n + '곳'; }, mapEx: function (n) { return '위치 없는 지출 ' + n + '건 제외'; }, badAmt: '금액을 숫자로 다시 적어 주세요', badRate: '환율을 숫자로 다시 적어 주세요', noMap: '위치가 있는 기록이 아직 없어요.\n지출을 담을 때 위치를 허용하면 여기에 핀이 꽂혀요.',
       directions: '구글맵으로 길찾기', details: '기록 보기',
       lang: '언어', auto: '자동', autoSub: '휴대폰 언어를 따라요', homeCur: '내 통화', homeHelp: '모든 금액이 이 통화로 환산돼요.',
       backup: '보따리 묶어 두기', lastBackup: '마지막으로 묶은 날', never: '아직 안 했어요', today: '오늘', daysAgo: function (n) { return n + '일 전'; },
@@ -55,7 +55,7 @@
       manualRate: 'Enter the rate', manualRateHint: function (c, h) { return '1 ' + c + ' = ? ' + h; },
       locFinding: 'Finding your location…', locOk: 'Your location will be saved', locNo: 'Saving without a location', locKeep: 'Location saved',
       cats: { food: 'Food', cafe: 'Café & snacks', move: 'Transport', stay: 'Stay', shop: 'Shopping', sight: 'Sights', etc: 'Other' },
-      all: 'All', places: function (n) { return n + (n === 1 ? ' place' : ' places'); }, noMap: 'No entries with a location yet.\nAllow location when packing and pins appear here.',
+      all: 'All', places: function (n) { return n + (n === 1 ? ' place' : ' places'); }, mapEx: function (n) { return 'Excludes ' + n + ' without location'; }, badAmt: 'Please enter the amount as a number', badRate: 'Please enter the rate as a number', noMap: 'No entries with a location yet.\nAllow location when packing and pins appear here.',
       directions: 'Directions', details: 'Details',
       lang: 'Language', auto: 'Automatic', autoSub: 'Follows your phone language', homeCur: 'Home currency', homeHelp: 'Every amount is converted into this currency.',
       backup: 'Keep your bottari safe', lastBackup: 'Last saved', never: 'Not yet', today: 'Today', daysAgo: function (n) { return n + (n === 1 ? ' day ago' : ' days ago'); },
@@ -89,7 +89,7 @@
       manualRate: 'レートを入力', manualRateHint: function (c, h) { return '1 ' + c + ' = ? ' + h; },
       locFinding: '現在地を取得中…', locOk: '現在地も一緒に保存されます', locNo: '位置情報なしで保存されます', locKeep: '保存済みの位置があります',
       cats: { food: '食事', cafe: 'カフェ・おやつ', move: '交通', stay: '宿泊', shop: '買い物', sight: '観光', etc: 'その他' },
-      all: 'すべて', places: function (n) { return n + 'か所'; }, noMap: '位置情報のある記録がまだありません。\n支出を追加するときに位置情報を許可すると、ここにピンが立ちます。',
+      all: 'すべて', places: function (n) { return n + 'か所'; }, mapEx: function (n) { return '位置情報なし' + n + '件を除く'; }, badAmt: '金額を数字で入力してください', badRate: 'レートを数字で入力してください', noMap: '位置情報のある記録がまだありません。\n支出を追加するときに位置情報を許可すると、ここにピンが立ちます。',
       directions: 'Googleマップで経路', details: '記録を見る',
       lang: '言語', auto: '自動', autoSub: 'スマホの言語に合わせます', homeCur: '自国通貨', homeHelp: 'すべての金額がこの通貨に換算されます。',
       backup: 'ボッタリを包んでおく', lastBackup: '最後に包んだ日', never: 'まだしていません', today: '今日', daysAgo: function (n) { return n + '日前'; },
@@ -112,6 +112,8 @@
   };
 
   var POPULAR = ['JPY', 'USD', 'EUR', 'CNY', 'THB', 'VND', 'TWD', 'HKD', 'SGD', 'PHP', 'GBP', 'AUD', 'KRW', 'CAD', 'CHF', 'NZD', 'MYR', 'IDR', 'INR', 'MXN', 'TRY', 'CZK', 'HUF'];
+  // 환율표에 섞여 오는 가상화폐·귀금속·특수 단위는 통화 목록에서 숨김
+  var NOT_MONEY = {}; 'ADA APT ARB AXS BCH BTC CHZ CRV DOT ENA ETC ETH FIL ICP LTC POL SNX SOL SUI UNI XLM XRP XTZ ZEC XAU XAG XPT XPD XDR CMD'.split(' ').forEach(function (c) { NOT_MONEY[c] = 1; });
   var CC = { JPY: 'JP', USD: 'US', EUR: 'EU', CNY: 'CN', THB: 'TH', VND: 'VN', TWD: 'TW', HKD: 'HK', SGD: 'SG', PHP: 'PH', GBP: 'GB', AUD: 'AU', KRW: 'KR', CAD: 'CA', CHF: 'CH', NZD: 'NZ', MYR: 'MY', IDR: 'ID', INR: 'IN', MXN: 'MX', TRY: 'TR', CZK: 'CZ', HUF: 'HU', PLN: 'PL', SEK: 'SE', NOK: 'NO', DKK: 'DK', BRL: 'BR', ZAR: 'ZA', ILS: 'IL', ISK: 'IS', RON: 'RO', BGN: 'BG', AED: 'AE', SAR: 'SA', MOP: 'MO', KHR: 'KH', LAK: 'LA', MNT: 'MN', EGP: 'EG', ARS: 'AR', CLP: 'CL', COP: 'CO', PEN: 'PE', NPR: 'NP', LKR: 'LK', PKR: 'PK', BDT: 'BD', KZT: 'KZ', UZS: 'UZ', QAR: 'QA', KWD: 'KW', MAD: 'MA', TND: 'TN', KES: 'KE', NGN: 'NG' };
   var REGION_CUR = { KR: 'KRW', US: 'USD', GB: 'GBP', JP: 'JPY', CN: 'CNY', TW: 'TWD', HK: 'HKD', SG: 'SGD', AU: 'AUD', CA: 'CAD', NZ: 'NZD', TH: 'THB', VN: 'VND', PH: 'PHP', IN: 'INR', MY: 'MYR', ID: 'IDR', CH: 'CHF', DE: 'EUR', FR: 'EUR', ES: 'EUR', IT: 'EUR', NL: 'EUR', IE: 'EUR', AT: 'EUR', BE: 'EUR', PT: 'EUR', FI: 'EUR', GR: 'EUR', MX: 'MXN', BR: 'BRL', SE: 'SEK', NO: 'NOK', DK: 'DKK', PL: 'PLN' };
 
@@ -365,7 +367,7 @@
   function allCodes() {
     var set = {};
     var base = RATES && RATES.perUsd ? Object.keys(RATES.perUsd) : POPULAR.slice();
-    base.forEach(function (c) { if (/^[A-Z]{3}$/.test(c)) set[c] = 1; });
+    base.forEach(function (c) { if (/^[A-Z]{3}$/.test(c) && !NOT_MONEY[c]) set[c] = 1; });
     var pop = POPULAR.filter(function (c) { return set[c]; });
     var rest = Object.keys(set).filter(function (c) { return POPULAR.indexOf(c) < 0; }).sort();
     return pop.concat(rest);
@@ -496,14 +498,44 @@
     img.hidden = !has; if (has) { renderEntryPhoto.u = URL.createObjectURL(entryState.photo); img.src = renderEntryPhoto.u; img.alt = T.photo; }
     $('eSaveAlbum').hidden = !has; $('eRmPhoto').hidden = !has;
   }
-  function parseAmt(s) { s = String(s || '').replace(/\s/g, ''); if (/,\d{1,2}$/.test(s) && s.indexOf('.') < 0) s = s.replace(',', '.'); s = s.replace(/,/g, ''); var v = parseFloat(s); return isNaN(v) || v < 0 ? null : v; }
+  /* 금액 읽기: 빈 칸은 null, 읽을 수 없으면 NaN. 1,234.56 / 1.234,56 / 12,50 / ¥3,280 을 모두 받음 */
+  var UNITS = { JPY: ['¥', '엔', '円'], CNY: ['¥', '元', '위안'], KRW: ['₩', '원', 'ウォン'], USD: ['$', 'US$', '달러', 'ドル'], EUR: ['€', '유로', 'ユーロ'], GBP: ['£', '파운드'], THB: ['฿', '바트', 'バーツ'], VND: ['₫', 'đ', '동', 'ドン'], TWD: ['$', 'NT$', '元'], HKD: ['$', 'HK$'], SGD: ['$', 'S$'], AUD: ['$', 'A$'], CAD: ['$', 'C$'], NZD: ['$', 'NZ$'], PHP: ['₱'], IDR: ['Rp'], MYR: ['RM'], INR: ['₹'], TRY: ['₺'], CZK: ['Kč'], HUF: ['Ft'], MXN: ['$', 'MX$'] };
+  function parseAmt(raw, cur) {
+    var s = String(raw || ''); if (s.normalize) s = s.normalize('NFKC');
+    s = s.replace(/[\s'’]/g, ''); if (!s) return null;
+    var units = [cur].concat(UNITS[cur] || []).filter(Boolean).map(function (u) { return u.toLowerCase(); }).sort(function (a, b) { return b.length - a.length; });
+    var low = s.toLowerCase();
+    for (var i = 0; i < units.length; i++) {
+      var u = units[i];
+      if (low.indexOf(u) === 0) { s = s.slice(u.length); break; }
+      if (low.length > u.length && low.slice(-u.length) === u) { s = s.slice(0, -u.length); break; }
+    }
+    if (!/^[\d.,]+$/.test(s) || !/\d/.test(s)) return NaN;
+    var ld = s.lastIndexOf('.'), lc = s.lastIndexOf(','), dec = '', whole = s, m;
+    var grouped = function (t, g) { return (g === ',' ? /^\d{1,3}(,\d{2,3})*,\d{3}$/ : /^\d{1,3}(\.\d{3})+$/).test(t); };
+    if (ld >= 0 && lc >= 0) {                       // 둘 다 있으면 뒤에 있는 것이 소수점
+      var p = Math.max(ld, lc), g = ld > lc ? ',' : '.';
+      whole = s.slice(0, p); dec = s.slice(p + 1);
+      if (!grouped(whole, g) || /[.,]/.test(dec)) return NaN;
+      whole = whole.split(g).join('');
+    } else if (ld >= 0 || lc >= 0) {
+      var c = ld >= 0 ? '.' : ',', parts = s.split(c);
+      if (parts.length > 2) { if (!grouped(s, c)) return NaN; whole = parts.join(''); }
+      else if (cur && /^[1-9]\d{0,2}$/.test(parts[0]) && parts[1].length === 3 && (c === ',' || decimals(cur) < 3)) whole = parts.join('');
+      else { whole = parts[0]; dec = parts[1]; }
+    }
+    m = parseFloat((whole || '0') + '.' + (dec || '0'));
+    return isFinite(m) ? m : NaN;
+  }
   function renderEntryConv() {
     $('eCur').textContent = entryState.cur;
-    var v = parseAmt($('eAmt').value);
+    var v = parseAmt($('eAmt').value, entryState.cur);
     var noRate = convert(1, entryState.cur, S.home) == null && entryState.cur !== S.home;
     $('eRateField').hidden = !noRate;
     if (noRate) $('eRate').placeholder = T.manualRateHint(entryState.cur, S.home);
-    var h = null;
+    var h = null, bad = v !== v, badR = noRate && isNaN(parseAmt($('eRate').value) || 0);
+    $('eAmt').setAttribute('aria-invalid', bad ? 'true' : 'false'); $('eRate').setAttribute('aria-invalid', badR ? 'true' : 'false');
+    if (bad || badR) { $('eConv').textContent = bad ? T.badAmt : T.badRate; return; }
     if (v != null) {
       if (entryState.cur === S.home) h = v;
       else if (!noRate) h = convert(v, entryState.cur, S.home);
@@ -523,7 +555,9 @@
   $('entForm').addEventListener('submit', function (ev) {
     ev.preventDefault();
     var st = entryState; if (!st) return;
-    var v = parseAmt($('eAmt').value);
+    var v = parseAmt($('eAmt').value, entryState.cur);
+    var badEl = v !== v ? $('eAmt') : (!$('eRateField').hidden && isNaN(parseAmt($('eRate').value) || 0) ? $('eRate') : null);
+    if (badEl) { renderEntryConv(); badEl.focus(); badEl.scrollIntoView({ block: 'center' }); return; }
     var e = st.original ? Object.assign({}, st.original) : { id: 'e' + st.ts + Math.random().toString(36).slice(2, 6), ts: st.ts };
     var wt = $('eWhen').value ? new Date($('eWhen').value).getTime() : NaN; if (!isNaN(wt)) e.ts = wt;
     e.cur = st.cur; e.amt = v; e.cat = st.cat; e.memo = $('eMemo').value.trim().slice(0, 80); e.photo = st.photo; e.updated = Date.now();
@@ -630,6 +664,8 @@
     list.forEach(function (e) { var h = homeVal(e); if (h != null) sum += h; });
     $('mapTot').textContent = fmt(sum, S.home);
     $('mapSub').textContent = (mapDay === 'all' ? T.all : dayLabel(list[0] ? list[0].ts : Date.now(), true)) + ' · ' + T.places(list.length);
+    var ex = entries.filter(function (e) { return e.amt != null && (e.lat == null || e.lng == null) && (mapDay === 'all' || dayKey(e.ts) === mapDay); }).length;
+    $('mapEx').hidden = !ex; $('mapEx').textContent = ex ? T.mapEx(ex) : '';
     var em = $('mapEmpty'); em.hidden = !!located.length; em.style.whiteSpace = 'pre-line'; em.textContent = T.noMap;
     if (view !== 'map') return;
     initMap(); if (!map) return;

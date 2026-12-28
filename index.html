@@ -107,7 +107,7 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:10p
 .mapTop{position:absolute;left:12px;right:12px;top:calc(12px + var(--safe-t));z-index:500;display:flex;flex-direction:column;gap:8px;pointer-events:none}
 .mapTop>*{pointer-events:auto}
 .mapHead{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;border-radius:20px;background:var(--card);box-shadow:0 6px 16px rgba(80,50,30,.12)}
-.mapHead .tot{font-family:var(--display);font-size:20px;color:var(--deep)}
+.mapHead .tot{white-space:nowrap;flex-shrink:0;margin-left:10px;font-family:var(--display);font-size:20px;color:var(--deep)}
 .chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
 .chip{flex:none;min-height:40px;padding:0 14px;border-radius:20px;border:1.5px solid var(--line2);background:var(--card);font-size:13px;font-weight:700;box-shadow:0 2px 6px rgba(80,50,30,.08)}
 .chip[aria-pressed="true"]{background:var(--ink);color:var(--card);border-color:var(--ink)}
@@ -176,6 +176,7 @@ textarea.inp{padding:12px 14px;min-height:80px;resize:vertical}
 .amtRow{display:flex;gap:8px}
 .amtRow .inp{flex:1;font-size:22px;font-weight:700}
 .amtRow button{flex:none}
+.inp[aria-invalid="true"]{border-color:var(--accent)}
 .conv{font-size:13px;color:var(--deep);font-weight:700;min-height:18px}
 .cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .cats button{min-height:44px;border-radius:12px;border:1.5px solid var(--line2);background:transparent;font-size:14px;font-weight:500}
@@ -267,7 +268,7 @@ textarea.inp{padding:12px 14px;min-height:80px;resize:vertical}
   <div id="mapWrap">
     <div id="map" role="region" aria-label="map"></div>
     <div class="mapTop">
-      <div class="mapHead"><div style="display:flex;align-items:center;gap:4px"><button class="menuBtn" type="button" data-t-label="menu" aria-label="메뉴" aria-controls="v-set" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div><div class="h1" style="font-size:22px" data-t="tabMap"></div><div class="sub" id="mapSub"></div></div></div><div class="tot" id="mapTot"></div></div>
+      <div class="mapHead"><div style="display:flex;align-items:center;gap:4px"><button class="menuBtn" type="button" data-t-label="menu" aria-label="메뉴" aria-controls="v-set" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div><div class="h1" style="font-size:22px" data-t="tabMap"></div><div class="sub" id="mapSub"></div><div class="sub" id="mapEx" hidden></div></div></div><div class="tot" id="mapTot"></div></div>
       <div class="chips" id="dayChips" role="group"></div>
     </div>
     <div class="mapEmpty" id="mapEmpty" hidden></div>
@@ -380,7 +381,7 @@ textarea.inp{padding:12px 14px;min-height:80px;resize:vertical}
       <label class="field"><span data-t="amount"></span>
         <div class="amtRow"><input class="inp" id="eAmt" inputmode="decimal" autocomplete="off" placeholder="0"><button class="pill" type="button" id="eCurBtn"><span class="code" id="eCur"></span></button></div>
       </label>
-      <div class="conv" id="eConv"></div>
+      <div class="conv" id="eConv" role="status"></div>
       <label class="field" id="eRateField" hidden><span data-t="manualRate"></span><input class="inp" id="eRate" inputmode="decimal" autocomplete="off"></label>
       <div class="field"><span data-t="category"></span><div class="cats" id="eCats"></div></div>
       <label class="field"><span data-t="memo"></span><input class="inp" id="eMemo" maxlength="80" autocomplete="off"></label>
