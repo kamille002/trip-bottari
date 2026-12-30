@@ -1,7 +1,7 @@
 /* 여행 보따리 · TRIP BOTTARI */
 (function () {
   'use strict';
-  var VERSION = '1.2.5';
+  var VERSION = '1.2.6';
   var CFG = window.TB_CONFIG || {};
   var $ = function (id) { return document.getElementById(id); };
 
@@ -82,7 +82,7 @@
       pickTravel: '旅行先の通貨', pickHome: '自国通貨', search: '国名・通貨で検索', close: '閉じる', back: '1文字消す',
       total: '合計支出', quick: 'クイック撮影', manual: '手入力', wait: '金額未入力', fillNow: 'まとめて入力', showAll: 'すべて表示',
       pendN: function (n) { return '金額未入力 ' + n + '件'; }, count: function (n) { return n + '件'; },
-      noRec: 'まだ支出がありません。\n計算画面で金額を入れて「ボッタリに入れる」を押すか、\n「クイック撮影」で写真から残してみましょう。',
+      noRec: 'まだ支出がありません。\n「ボッタリに入れる」か「クイック撮影」で\n最初の支出を記録しましょう。',
       quickSaved: '写真を保存 · 続けて撮影できます', saved: 'ボッタリに入れました', deleted: '削除しました', enterAmt: '金額を入力',
       newEnt: '支出を追加', editEnt: '支出を編集', amount: '金額', category: '分類', memo: 'メモ（店名など）', when: '日時', photo: '写真',
       takePhoto: '撮影', fromAlbum: 'アルバムから', saveAlbum: 'アルバムに保存', removePhoto: '写真を外す', save: '保存', delete: 'この記録を削除', confirmDel: 'この記録を削除しますか？元に戻せません。',
@@ -93,9 +93,9 @@
       directions: 'Googleマップで経路', details: '記録を見る',
       lang: '言語', auto: '自動', autoSub: 'スマホの言語に合わせます', homeCur: '自国通貨', homeHelp: 'すべての金額がこの通貨に換算されます。',
       backup: 'ボッタリを包んでおく', lastBackup: '最後に包んだ日', never: 'まだしていません', today: '今日', daysAgo: function (n) { return n + '日前'; },
-      export: '送っておく', import: '復元する', backupHelp: '「送っておく」を押して、LINEの「Keepメモ」やGoogleドライブに送っておきましょう。機種変更やスマホをなくしたときも、そのファイルから復元できます。パソコンでも開けます。', bkNudge: function (n) { return 'まだ包んでいない記録が' + n + '件'; }, bkAct: '今すぐ包む', bkLater: 'あとで',
+      export: 'バックアップする', import: '復元する', backupHelp: '「バックアップする」を押して、LINEの「Keepメモ」やGoogleドライブに送っておきましょう。機種変更やスマホをなくしたときも、そのファイルから復元できます。パソコンでも開けます。', bkNudge: function (n) { return 'まだ包んでいない記録が' + n + '件'; }, bkAct: '今すぐ包む', bkLater: 'あとで',
       exported: 'ボッタリを包んでおきました', imported: function (n) { return n + '件を読み込みました'; }, badFile: '旅のボッタリのファイルではありません',
-      fbTitle: 'ご意見', fbHead: '不便な点・ほしい機能を教えてください', fbBody: '1分で終わります。いただいたご意見はすべて読み、次のアップデートに反映します。', fbForm: '意見を送る', fbMail: 'メールで',
+      fbTitle: 'ご意見', fbHead: 'ご意見・ご要望をどうぞ', fbBody: '1分で終わります。いただいたご意見はすべて読み、次のアップデートに反映します。', fbForm: '意見を送る', fbMail: 'メールで',
       q1: 'どの国の旅行で使いましたか？', q2: 'いちばん不便だった点は？', q3: 'あったらいい機能は？', send: '送信', thanks: 'ありがとうございます！受け取りました', fbEmpty: '1つ以上ご記入ください', fbFail: '送信できませんでした。メールでお送りください',
       howAdd: 'ホーム画面に追加する方法', privacy: '記録・写真・位置情報はこのスマホの中だけに保存され、どこにも送信されません。', maker: '開発',
       tagline: '旅で使ったお金と写真を\nボッタリ（風呂敷）にまとめて持ち帰りましょう。', f1: '現地の金額をすぐ自国通貨に換算', f2: '写真1枚と一緒に支出を記録', f3: 'お金を使った場所が地図にピンで',

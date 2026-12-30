@@ -1,6 +1,6 @@
 /* 여행 보따리 오프라인 작동 */
-var VERSION = 'tb-1.2.5';
-var SHELL = ['/', '/app.js?v=1.2.5', '/config.js?v=1.2.5', '/manifest.webmanifest', '/vendor/leaflet.js', '/vendor/leaflet.css',
+var VERSION = 'tb-1.2.6';
+var SHELL = ['/', '/app.js?v=1.2.6', '/config.js?v=1.2.6', '/manifest.webmanifest', '/vendor/leaflet.js', '/vendor/leaflet.css',
   '/icons/favicon.svg', '/icons/icon-192.png', '/icons/icon-512.png', '/icons/apple-touch-icon.png'];
 var TILE_LIMIT = 400;
 
