@@ -1,7 +1,8 @@
 <!doctype html>
-<html lang="ko">
+<html lang="ko" translate="no">
 <head>
 <meta charset="utf-8">
+<meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>개인정보처리방침 · Privacy Policy · 旅のボッタリ</title>
 <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
@@ -226,7 +227,7 @@ a{color:var(--deep)}
 <script>
 (function () {
   var q = new URLSearchParams(location.search).get('lang');
-  var nl = (navigator.language || '').toLowerCase();
+  var nl = ([].slice.call(navigator.languages || [navigator.language || '']).filter(function (x) { return /^(ko|ja)/i.test(x); })[0] || '').toLowerCase();
   var l = q || (/^ko/.test(nl) ? 'ko' : /^ja/.test(nl) ? 'ja' : 'en');
   if (!document.getElementById(l)) l = 'en';
   function show(x) {

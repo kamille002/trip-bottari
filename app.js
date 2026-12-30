@@ -1,7 +1,7 @@
 /* 여행 보따리 · TRIP BOTTARI */
 (function () {
   'use strict';
-  var VERSION = '1.2.4';
+  var VERSION = '1.2.5';
   var CFG = window.TB_CONFIG || {};
   var $ = function (id) { return document.getElementById(id); };
 
@@ -292,10 +292,12 @@
 
   /* ---------- 언어 ---------- */
   function applyLang() {
-    var nl = navigator.language || '';
-    lang = S.lang === 'auto' ? (/^ko/i.test(nl) ? 'ko' : /^ja/i.test(nl) ? 'ja' : 'en') : S.lang;
+    // 휴대폰 언어 목록 어디든 한국어·일본어가 있으면 그 말로 (크롬 첫 언어가 영어인 한국 폰이 많음)
+    var nl = (navigator.languages && navigator.languages.length ? [].slice.call(navigator.languages) : [navigator.language || '']);
+    var known = nl.filter(function (x) { return /^(ko|ja)/i.test(x); })[0] || '';
+    lang = S.lang === 'auto' ? (/^ko/i.test(known) ? 'ko' : /^ja/i.test(known) ? 'ja' : 'en') : S.lang;
     if (!TEXT[lang]) lang = 'en';
-    T = TEXT[lang]; locale = lang === 'ko' ? 'ko-KR' : lang === 'ja' ? 'ja-JP' : (nl && /^en/i.test(nl) ? nl : 'en-US');
+    T = TEXT[lang]; locale = lang === 'ko' ? 'ko-KR' : lang === 'ja' ? 'ja-JP' : (/^en/i.test(nl[0] || '') ? nl[0] : 'en-US');
     document.documentElement.lang = lang;
     document.querySelectorAll('[data-t]').forEach(function (n) { var v = T[n.getAttribute('data-t')]; if (typeof v === 'string') n.textContent = v; });
     $('clearBtn').setAttribute('aria-label', T.reset);
